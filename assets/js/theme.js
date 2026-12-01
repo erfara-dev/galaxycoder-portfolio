@@ -10,22 +10,26 @@
 
   function label() {
     var light = root.getAttribute("data-theme") === "light";
-    var text = light ? "Switch to Night (manual)" : "Switch to Noon (manual)";
+    var locked = root.getAttribute("data-experience") === "galaxy";
+    var text = locked ? "Theme is fixed in Galaxy Mode" : (light ? "Switch to Night (manual)" : "Switch to Noon (manual)");
     document.querySelectorAll("[data-theme-toggle]").forEach(function (btn) {
       btn.setAttribute("aria-label", text);
       btn.setAttribute("title", text);
-      btn.setAttribute("aria-pressed", light ? "true" : "false");
+      btn.setAttribute("aria-pressed", locked ? "false" : (light ? "true" : "false"));
+      btn.disabled = locked;
     });
   }
 
   function toggle() {
+    if (root.getAttribute("data-experience") === "galaxy") return false;
     if (window.CelestialPhase) window.CelestialPhase.toggleDayNight();
+    return true;
   }
 
   function init() {
     label();
     document.querySelectorAll("[data-theme-toggle]").forEach(function (btn) { btn.addEventListener("click", toggle); });
-    new MutationObserver(label).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+    new MutationObserver(label).observe(root, { attributes: true, attributeFilter: ["data-theme", "data-experience"] });
   }
 
   window.PortfolioTheme = { init: init, toggle: toggle };

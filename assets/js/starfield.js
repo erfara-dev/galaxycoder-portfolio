@@ -21,11 +21,12 @@
   var costEma = 0, slowRun = 0, warmup = 0;
 
   /* Flags read every frame are cached instead of queried from the DOM each time. */
-  var light = false, reducedNow = false, pointerOn = false;
+  var light = false, reducedNow = false, pointerOn = false, galaxyMode = false;
   function readFlags() {
     reducedNow = !!(motionQuery && motionQuery.matches);
     pointerOn = !!(pointerQuery && pointerQuery.matches && !reducedNow);
-    light = document.documentElement.getAttribute("data-theme") === "light";
+    galaxyMode = document.documentElement.getAttribute("data-experience") === "galaxy";
+    light = !galaxyMode && document.documentElement.getAttribute("data-theme") === "light";
   }
   function reduced() { return reducedNow; }
   function pointerEnabled() { return pointerOn; }
@@ -239,15 +240,24 @@
   }
 
   /* Noon has no stars: once they have faded out, stop the loop entirely (no wasted CPU/GPU). */
-  var daylight = document.documentElement.getAttribute("data-phase") === "noon";
+  function isDaylight() {
+    return !galaxyMode && document.documentElement.getAttribute("data-phase") === "noon";
+  }
+  var daylight = isDaylight();
   var sleepTimer = null;
   function onPhase() {
-    var noon = document.documentElement.getAttribute("data-phase") === "noon";
+    var noon = isDaylight();
     if (noon === daylight) return;
     daylight = noon;
     window.clearTimeout(sleepTimer);
     if (noon) sleepTimer = window.setTimeout(function () { if (daylight) stop(); }, 3000);
     else start();
+  }
+
+  function onExperience() {
+    readFlags();
+    onPhase();
+    draw(performance.now(), 0);
   }
 
   function start() {
@@ -301,6 +311,7 @@
     ctx = canvas.getContext("2d");
     if (!ctx) return;
     readFlags();
+    daylight = isDaylight();
     // A very slow, purely CSS drifting haze behind the stars (styled in animations.css).
     var haze = document.createElement("div");
     haze.className = "nebula";
@@ -340,6 +351,7 @@
     new MutationObserver(function () { readFlags(); draw(performance.now(), 0); })
       .observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     new MutationObserver(onPhase).observe(document.documentElement, { attributes: true, attributeFilter: ["data-phase"] });
+    new MutationObserver(onExperience).observe(document.documentElement, { attributes: true, attributeFilter: ["data-experience"] });
 
     if (motionQuery) {
       var onMotionChange = function () {
