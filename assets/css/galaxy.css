@@ -284,16 +284,86 @@ h2 em {
   .hero__grid .hero__visual { order: 0; justify-self: center; width: min(100%, 440px); }
 }
 
-/* Galaxy Experience restores the original dark, starfield-led environment. */
+/* ==========================================================================
+   Galaxy V3 — visual skin only. Layout, DOM and sizing stay Earth's.
+   Depth stack (back → front):
+     body background  deep navy base
+     body::before     Milky Way (local WebP) + readability scrim        z -2
+     .nebula          drifting violet / indigo / blue haze              z -1
+     canvas.starfield drifting multi-layer stars (starfield.js)         z -1
+     body::after      static far stars + cosmic dust                    z -1
+   ========================================================================== */
+:root {
+  --galaxy-sky-image: url("../images/galaxy/milky-way.webp");
+  --galaxy-scrim:
+    radial-gradient(circle at 72% 45%, rgba(142, 213, 255, 0.05) 0%, rgba(15, 23, 52, 0.22) 42%, rgba(5, 8, 20, 0.62) 100%),
+    linear-gradient(108deg, rgba(4, 6, 16, 0.72) 0%, rgba(9, 13, 32, 0.4) 48%, rgba(4, 6, 16, 0.26) 100%);
+}
+
+@media (max-width: 700px) {
+  /* Narrow screens put copy over the band; keep body text comfortably readable. */
+  :root {
+    --galaxy-scrim:
+      radial-gradient(circle at 70% 60%, rgba(142, 213, 255, 0.04) 0%, rgba(15, 23, 52, 0.3) 45%, rgba(5, 8, 20, 0.66) 100%),
+      linear-gradient(180deg, rgba(4, 6, 16, 0.5), rgba(4, 6, 16, 0.4));
+  }
+}
+
 :root[data-experience="galaxy"][data-phase] { --star-opacity: 1; }
+
+:root[data-experience="galaxy"] {
+  /* Stitch Galaxy V3 surface tokens, applied through the existing component tokens. */
+  --bg: #050714;
+  --surface: #0c1226;
+  --surface-2: #121a36;
+  --glass: rgba(12, 18, 38, 0.66);
+  --glass-strong: rgba(12, 18, 38, 0.86);
+  --header-bg: rgba(7, 9, 23, 0.7);
+  --border: rgba(142, 213, 255, 0.17);
+  --border-strong: rgba(142, 213, 255, 0.36);
+  --accent: #8ed5ff;
+  --accent-hover: #bde6ff;
+  --accent-text: #8ed5ff;
+  --accent-soft: rgba(142, 213, 255, 0.12);
+  --shadow: 0 10px 28px -6px rgba(2, 4, 14, 0.62), inset 0 1px 0 rgba(142, 213, 255, 0.1);
+  --glow: 0 0 20px rgba(142, 213, 255, 0.24);
+}
 
 :root[data-experience="galaxy"] body {
   background:
-    radial-gradient(ellipse 38% 62% at 75% 42%, rgba(84, 58, 155, 0.22), transparent 76%),
-    radial-gradient(ellipse 28% 42% at 86% 22%, rgba(46, 99, 157, 0.14), transparent 76%),
-    linear-gradient(148deg, transparent 26%, rgba(49, 80, 146, 0.04) 37%, rgba(126, 91, 181, 0.16) 47%, rgba(61, 116, 167, 0.12) 56%, transparent 68%),
+    radial-gradient(ellipse 38% 62% at 75% 42%, rgba(84, 58, 155, 0.2), transparent 76%),
     linear-gradient(160deg, #050714 0%, #080b1a 52%, #050612 100%);
-  background-attachment: fixed;
+}
+
+:root[data-experience="galaxy"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background: var(--galaxy-scrim), var(--galaxy-sky-image) 62% 46% / cover no-repeat;
+}
+
+:root[data-experience="galaxy"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1px 1px at 6% 18%, rgba(221, 226, 248, 0.8) 50%, transparent 100%),
+    radial-gradient(2px 2px at 14% 72%, rgba(142, 213, 255, 0.7) 50%, transparent 100%),
+    radial-gradient(1px 1px at 26% 11%, rgba(221, 226, 248, 0.55) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 39% 86%, rgba(196, 181, 253, 0.65) 50%, transparent 100%),
+    radial-gradient(1px 1px at 53% 14%, rgba(221, 226, 248, 0.68) 50%, transparent 100%),
+    radial-gradient(2px 2px at 64% 26%, rgba(142, 213, 255, 0.7) 50%, transparent 100%),
+    radial-gradient(1px 1px at 78% 12%, rgba(221, 226, 248, 0.6) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 91% 38%, rgba(196, 181, 253, 0.6) 50%, transparent 100%),
+    radial-gradient(1px 1px at 85% 81%, rgba(221, 226, 248, 0.62) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 47% 41%, rgba(142, 213, 255, 0.5) 50%, transparent 100%),
+    radial-gradient(1px 1px at 33% 58%, rgba(255, 238, 205, 0.5) 50%, transparent 100%),
+    radial-gradient(1px 1px at 95% 62%, rgba(221, 226, 248, 0.5) 50%, transparent 100%),
+    radial-gradient(ellipse 34% 8% at 62% 46%, rgba(255, 226, 190, 0.045), transparent 100%);
 }
 
 :root[data-experience="galaxy"] .sky { display: none; }
@@ -302,14 +372,13 @@ h2 em {
 
 :root[data-experience="galaxy"][data-theme="dark"] .nebula {
   inset: -8%;
-  opacity: 0.78;
+  opacity: 0.62;
   background:
-    radial-gradient(ellipse 20% 39% at 70% 27%, rgba(122, 83, 190, 0.25), transparent 75%),
-    radial-gradient(ellipse 26% 17% at 58% 48%, rgba(83, 126, 194, 0.19), transparent 78%),
-    radial-gradient(ellipse 18% 31% at 74% 69%, rgba(92, 56, 160, 0.23), transparent 76%),
-    radial-gradient(ellipse 10% 22% at 39% 39%, rgba(70, 87, 172, 0.15), transparent 78%),
-    radial-gradient(ellipse 45% 11% at 56% 48%, rgba(156, 132, 203, 0.08), transparent 78%),
-    linear-gradient(152deg, transparent 30%, rgba(62, 90, 151, 0.05) 39%, rgba(117, 96, 171, 0.2) 49%, rgba(63, 112, 166, 0.14) 57%, transparent 68%);
+    radial-gradient(ellipse 20% 39% at 70% 27%, rgba(122, 83, 190, 0.22), transparent 75%),
+    radial-gradient(ellipse 26% 17% at 58% 48%, rgba(83, 126, 194, 0.16), transparent 78%),
+    radial-gradient(ellipse 18% 31% at 74% 69%, rgba(92, 56, 160, 0.2), transparent 76%),
+    radial-gradient(ellipse 14% 24% at 22% 62%, rgba(60, 80, 190, 0.16), transparent 78%),
+    radial-gradient(ellipse 10% 22% at 39% 39%, rgba(70, 87, 172, 0.12), transparent 78%);
   mix-blend-mode: screen;
   animation-duration: 180s;
 }
@@ -362,8 +431,11 @@ h2 em {
     animation: none;
   }
 }
-/* ---------- Earth/Galaxy transition layer ---------- */
+/* ---------- Earth/Galaxy transition layer ----------
+   One layer per run (launch → rocket, return → asteroid). Every value is driven by the
+   deterministic pose in experience-transition.js; nothing here animates on its own. */
 .experience-transition {
+  --et-ast-size: clamp(96px, 18vmin, 210px);
   position: fixed;
   z-index: 10000;
   inset: 0;
@@ -374,15 +446,22 @@ h2 em {
   background: transparent;
 }
 
+.experience-transition__base,
 .experience-transition__sky,
 .experience-transition__indigo,
 .experience-transition__space,
+.experience-transition__limb,
 .experience-transition__clouds,
 .experience-transition__glow,
-.experience-transition__rocket,
 .experience-transition__wash {
   position: absolute;
   inset: 0;
+}
+
+/* Opaque floor under the cross-fading sky layers: while one sky hands over to the next, the
+   outgoing page can never ghost through the gaps. Fully covered by the sky/space layer at both ends. */
+.experience-transition__base {
+  background: linear-gradient(180deg, #2a3570 0%, #5a5a98 55%, #9a96bd 100%);
 }
 
 .experience-transition__sky {
@@ -399,16 +478,10 @@ h2 em {
     linear-gradient(180deg, #242b60 0%, #4c4382 48%, #dc8d9c 100%);
 }
 
+/* Same Milky Way + scrim as the Galaxy page, so the reveal (and the start of the return) matches it. */
 .experience-transition__space {
   opacity: var(--et-space, 0);
-  background:
-    radial-gradient(ellipse at 50% 100%, rgba(85, 65, 143, 0.58), transparent 53%),
-    radial-gradient(circle at 12% 18%, rgba(239, 244, 255, 0.95) 0 1px, transparent 1.7px),
-    radial-gradient(circle at 78% 24%, rgba(218, 227, 255, 0.8) 0 1px, transparent 1.8px),
-    radial-gradient(circle at 39% 61%, rgba(255, 255, 255, 0.75) 0 1px, transparent 1.6px),
-    radial-gradient(circle at 89% 73%, rgba(210, 221, 255, 0.8) 0 1px, transparent 1.8px),
-    radial-gradient(circle at 61% 38%, rgba(255, 255, 255, 0.7) 0 1px, transparent 1.6px),
-    #070a16;
+  background: var(--galaxy-scrim), var(--galaxy-sky-image) 62% 46% / cover no-repeat, #050714;
 }
 
 .experience-transition__clouds {
@@ -447,37 +520,212 @@ h2 em {
 
 .experience-transition__glow {
   opacity: var(--et-glow, 0);
-  background: radial-gradient(ellipse at 50% 86%, rgba(255, 216, 160, 0.7), rgba(162, 162, 255, 0.16) 24%, transparent 52%);
+  background: radial-gradient(ellipse 85% 42% at 50% 94%, rgba(255, 216, 160, 0.7), rgba(162, 162, 255, 0.16) 45%, transparent 100%);
   transform: translate3d(0, -4vh, 0);
 }
 
+/* ----- Rocket (Earth → Galaxy) ----- */
 .experience-transition__rocket {
+  position: absolute;
   inset: auto auto 7vh 50%;
-  width: 64px;
-  height: 120px;
+  width: 72px;
+  height: 114px;
   opacity: var(--et-rocket-opacity, 0);
-  transform: translate3d(-50%, var(--et-rocket-y, 0), 0);
-  filter: drop-shadow(0 0 16px rgba(255, 207, 142, 0.75));
+  transform: translate3d(-50%, var(--et-rocket-y, 0), 0) scale(var(--et-rocket-scale, 1));
+  transform-origin: 50% 60%;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 4px 10px rgba(10, 30, 70, 0.35));
 }
 
 .experience-transition__rocket svg {
   position: absolute;
-  top: 0;
-  left: 8px;
-  width: 48px;
-  height: 88px;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
 }
 
-.experience-transition__rocket span {
+/* Atmospheric exhaust: a long soft column behind the engine that grows with altitude. */
+.experience-transition__trail {
   position: absolute;
-  left: 24px;
-  top: 76px;
-  width: 16px;
-  height: 38px;
+  left: 50%;
+  top: 98px;
+  width: 30px;
+  height: 100vh;
+  margin-left: -15px;
+  opacity: calc(var(--et-trail, 0) * 0.95);
+  transform: scaleY(var(--et-trail, 0));
+  transform-origin: 50% 0;
+  background: linear-gradient(180deg, rgba(255, 238, 205, 0.92), rgba(255, 255, 255, 0.55) 12%, rgba(205, 226, 250, 0.3) 44%, transparent);
+  clip-path: polygon(30% 0, 70% 0, 100% 100%, 0 100%);
+}
+
+.experience-transition__trail::before {
+  content: "";
+  position: absolute;
+  inset: 0 -26px;
+  background: linear-gradient(180deg, rgba(255, 224, 180, 0.38), rgba(190, 215, 245, 0.2) 40%, transparent);
+  clip-path: polygon(34% 0, 66% 0, 100% 100%, 0 100%);
+  filter: blur(7px);
+}
+
+.experience-transition__engine-glow {
+  position: absolute;
+  left: 50%;
+  top: 74px;
+  width: 170px;
+  height: 170px;
+  margin-left: -85px;
+  opacity: calc(var(--et-thrust, 0) * 0.9);
+  background: radial-gradient(circle, rgba(255, 224, 170, 0.9), rgba(255, 150, 70, 0.38) 32%, transparent 66%);
+}
+
+.experience-transition__flame {
+  position: absolute;
+  left: 50%;
+  top: 98px;
+  width: 28px;
+  height: 92px;
+  margin-left: -14px;
+  opacity: clamp(0, calc(var(--et-thrust, 0) + var(--et-ignition, 0)), 1);
+  transform: scaleY(calc((0.34 + 0.66 * var(--et-thrust, 0) + 0.3 * var(--et-ignition, 0)) * var(--et-flicker, 1)));
+  transform-origin: 50% 0;
+}
+
+.experience-transition__flame i {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(8% 0, 92% 0, 64% 52%, 50% 100%, 36% 52%);
+  background: linear-gradient(180deg, #fff6d2 0%, #ffb35c 36%, rgba(255, 106, 48, 0.55) 70%, transparent 100%);
+}
+
+.experience-transition__flame i:last-child {
+  inset: 0 28% 34%;
+  background: linear-gradient(180deg, #ffffff, #bfe9ff 60%, transparent);
+}
+
+.experience-transition__embers b {
+  position: absolute;
+  left: 50%;
+  top: 104px;
+  width: 5px;
+  height: 5px;
+  margin-left: -2.5px;
   border-radius: 50%;
-  background: linear-gradient(180deg, #fff5c3, #ffae5d 55%, transparent);
-  opacity: var(--et-ignition, 0);
-  filter: blur(3px);
+  opacity: 0;
+  background: radial-gradient(circle, #ffffff, #ffcf8a 55%, transparent 74%);
+}
+
+/* ----- Asteroid (Galaxy → Earth). A natural body, not a vehicle: it has no engine and no rider. ----- */
+.experience-transition__limb {
+  top: calc(100% - var(--et-limb-rise, 0vh) - 14.4vmax);
+  left: 50%;
+  right: auto;
+  bottom: auto;
+  width: 240vmax;
+  height: 240vmax;
+  margin-left: -120vmax;
+  opacity: var(--et-limb, 0);
+  will-change: transform, opacity;
+  background: radial-gradient(circle closest-side,
+    rgba(14, 32, 84, 0) 0,
+    rgba(26, 62, 140, 0.3) 78%,
+    rgba(70, 140, 235, 0.6) 86%,
+    rgba(176, 224, 255, 1) 88%,
+    rgba(118, 176, 255, 0.5) 90%,
+    rgba(96, 136, 242, 0.16) 94%,
+    transparent 100%);
+}
+
+.experience-transition__asteroid {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  opacity: var(--et-ast-opacity, 0);
+  transform: translate3d(var(--et-ast-x, 92vw), var(--et-ast-y, -16vh), 0);
+  will-change: transform, opacity;
+}
+
+.experience-transition__ast-trail {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  transform: rotate(var(--et-ast-angle, 0deg));
+}
+
+/* Fiery tail: a tapered streak plus a hotter core, scaled by heat (compositor-only). */
+.experience-transition__ast-trail .streak {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 62vmax;
+  height: calc(var(--et-ast-size) * 0.5);
+  margin-top: calc(var(--et-ast-size) * -0.25);
+  transform-origin: 0 50%;
+  transform: scale(var(--et-heat, 0), calc(var(--et-ast-scale, 1) * 0.85));
+  clip-path: polygon(0 0, 100% 46%, 100% 54%, 0 100%);
+  background: linear-gradient(90deg, rgba(255, 238, 205, 0.9) 0, rgba(255, 166, 84, 0.62) 14%, rgba(255, 106, 42, 0.26) 46%, rgba(255, 80, 30, 0.08) 76%, transparent);
+}
+
+.experience-transition__ast-trail .streak--core {
+  width: 38vmax;
+  height: calc(var(--et-ast-size) * 0.2);
+  margin-top: calc(var(--et-ast-size) * -0.1);
+  background: linear-gradient(90deg, rgba(255, 252, 240, 0.98) 0, rgba(255, 214, 150, 0.7) 20%, rgba(255, 150, 70, 0.25) 60%, transparent);
+}
+
+.experience-transition__ast-trail b {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  opacity: 0;
+  background: radial-gradient(circle, #fffbea, #ffb866 55%, transparent 76%);
+}
+
+.experience-transition__ast-body {
+  position: absolute;
+  left: calc(var(--et-ast-size) / -2);
+  top: calc(var(--et-ast-size) / -2);
+  width: var(--et-ast-size);
+  height: var(--et-ast-size);
+  transform: scale(var(--et-ast-scale, 1)) rotate(var(--et-ast-rot, 0deg));
+}
+
+.experience-transition__ast-body .plasma {
+  position: absolute;
+  inset: -45%;
+  border-radius: 50%;
+  opacity: var(--et-heat, 0);
+  background: radial-gradient(circle, rgba(255, 250, 235, 0) 28%, rgba(255, 196, 120, 0.5) 40%, rgba(255, 120, 48, 0.34) 56%, rgba(255, 90, 30, 0.1) 70%, transparent 78%);
+}
+
+.experience-transition__ast-body .rock {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  -webkit-mask-image: radial-gradient(closest-side, #000 82%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 82%, transparent 100%);
+}
+
+/* Orange-white atmospheric friction on the rock's surface. */
+.experience-transition__ast-body::after {
+  content: "";
+  position: absolute;
+  inset: 4%;
+  border-radius: 46%;
+  opacity: calc(var(--et-heat, 0) * 0.85);
+  mix-blend-mode: screen;
+  background: radial-gradient(circle at 28% 62%, rgba(255, 244, 218, 0.78), rgba(255, 150, 70, 0.52) 34%, transparent 64%);
 }
 
 .experience-transition__wash {
@@ -495,7 +743,9 @@ h2 em {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .experience-transition__rocket { display: none; }
+  .experience-transition__rocket,
+  .experience-transition__asteroid,
+  .experience-transition__limb { display: none; }
   .experience-transition__clouds i { filter: none; }
 }
 
