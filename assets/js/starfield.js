@@ -84,19 +84,49 @@
   var DRIFT_X = -0.94, DRIFT_Y = 0.34;                // px/s unit vector: left, slightly down
   var LAYER_SPEED = [0.2, 0.7, 1.7];                  // px/s per depth layer
 
+  /* Galaxy V3: stars cluster along the Milky Way band painted by galaxy.css (the image is
+     1600x900, `cover`, positioned 62% 46%, band centred at 60%/46% and tilted -27deg), come in
+     varied temperatures, and a few are faint luminous dust motes instead of points. */
+  var GALAXY_INK = ["#e8ecfa", "#bcd9ff", "#d2c4ff", "#ffe6c4"];
+  var seededGalaxy = false;
+  function bandFrame() {
+    var scale = Math.max(w / 1600, h / 900);
+    return {
+      cx: (w - 1600 * scale) * 0.62 + 960 * scale,
+      cy: (h - 900 * scale) * 0.46 + 414 * scale,
+      spread: 95 * scale,
+      angle: -27 * Math.PI / 180,
+      length: Math.hypot(w, h)
+    };
+  }
+
   function seed() {
-    var count = Math.min(maxStars, Math.max(50, Math.round((w * h) / 9500)));
+    seededGalaxy = galaxyMode;
+    var cap = galaxyMode ? (lowPower ? 170 : 260) : maxStars;
+    var count = Math.min(cap, Math.max(50, Math.round((w * h) / (galaxyMode ? 7200 : 9500))));
+    var band = galaxyMode ? bandFrame() : null;
     stars = [];
     for (var i = 0; i < count; i++) {
       var roll = Math.random();
       var layer = roll < 0.45 ? 0 : roll < 0.82 ? 1 : 2;
       var speed = LAYER_SPEED[layer] * randomBetween(0.8, 1.2);
+      var px = Math.random() * w, py = Math.random() * h;
+      if (band && Math.random() < 0.45) {
+        var along = (Math.random() - 0.5) * band.length;
+        var across = (Math.random() + Math.random() + Math.random() - 1.5) * band.spread;
+        px = band.cx + Math.cos(band.angle) * along - Math.sin(band.angle) * across;
+        py = band.cy + Math.sin(band.angle) * along + Math.cos(band.angle) * across;
+        if (px < 0 || px > w || py < 0 || py > h) { px = Math.random() * w; py = Math.random() * h; }
+      }
+      var mote = !!band && layer === 1 && Math.random() < 0.16;
       stars.push({
-        x: Math.random() * w,
-        y: Math.random() * h,
+        x: px,
+        y: py,
+        mote: mote,
+        hue: galaxyMode ? (Math.random() * GALAXY_INK.length) | 0 : 0,
         layer: layer,
-        r: layer === 2 ? randomBetween(0.6, 1.3) : layer === 1 ? randomBetween(0.4, 0.95) : randomBetween(0.3, 0.7),
-        base: layer === 2 ? randomBetween(0.35, 0.7) : randomBetween(0.2, 0.6),
+        r: mote ? randomBetween(1.5, 2.8) : layer === 2 ? randomBetween(0.6, 1.3) : layer === 1 ? randomBetween(0.4, 0.95) : randomBetween(0.3, 0.7),
+        base: mote ? randomBetween(0.06, 0.14) : layer === 2 ? randomBetween(0.35, 0.7) : randomBetween(0.2, 0.6),
         twinkle: randomBetween(0.18, 0.62),
         twinkleSpeed: randomBetween(0.00042, 0.00115),
         phase: Math.random() * Math.PI * 2,
@@ -201,7 +231,7 @@
       if (star.boost > 0) alpha = Math.min(1, alpha + star.boost * 0.4);
       var x = star.x + pointerX * star.parallax;
       var y = star.y + pointerY * star.parallax;
-      var fill = star.tint ? tintInk : ink;
+      var fill = galaxyMode ? GALAXY_INK[star.hue] : star.tint ? tintInk : ink;
       if (fill !== lastFill) { ctx.fillStyle = fill; lastFill = fill; }
       if (haloOk && (star.glow || star.boost > 0)) {
         ctx.globalAlpha = alpha * (star.boost > 0 ? 0.1 + star.boost * 0.16 : 0.12);
@@ -256,6 +286,7 @@
 
   function onExperience() {
     readFlags();
+    if (w && h && galaxyMode !== seededGalaxy) seed();
     onPhase();
     draw(performance.now(), 0);
   }
