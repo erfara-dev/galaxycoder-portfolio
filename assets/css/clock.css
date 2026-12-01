@@ -255,3 +255,10 @@
 @media (max-width: 560px) {
   .galaxy-clock__legend li { grid-template-columns: 0.9rem 4.2rem 1fr; }
 }
+
+:root[data-experience="galaxy"] .gc-key--asteroid { background: #cfd3e4; color: #cfd3e4; }
+:root[data-experience="galaxy"] .gc-key--planet { background: #c3a9f2; color: #c3a9f2; }
+:root[data-experience="galaxy"] .galaxy-clock__caption {
+  background: rgba(15, 13, 35, 0.64);
+  border-color: rgba(195, 169, 242, 0.24);
+}

@@ -20,6 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
 <script src="assets/js/celestial-core.js"></script>
+<script src="assets/js/experience-core.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Sora:wght@500;600;700&amp;display=swap" rel="stylesheet">
@@ -137,8 +138,10 @@
     <line class="gc-tick gc-tick--major" x1="200.0" y1="78.4" x2="200.0" y2="69.6"/><line class="gc-tick" x1="261.9" y1="92.8" x2="264.1" y2="89.0"/><line class="gc-tick" x1="307.2" y1="138.1" x2="311.0" y2="135.9"/><line class="gc-tick gc-tick--major" x1="321.6" y1="200.0" x2="330.4" y2="200.0"/><line class="gc-tick" x1="307.2" y1="261.9" x2="311.0" y2="264.1"/><line class="gc-tick" x1="261.9" y1="307.2" x2="264.1" y2="311.0"/><line class="gc-tick gc-tick--major" x1="200.0" y1="321.6" x2="200.0" y2="330.4"/><line class="gc-tick" x1="138.1" y1="307.2" x2="135.9" y2="311.0"/><line class="gc-tick" x1="92.8" y1="261.9" x2="89.0" y2="264.1"/><line class="gc-tick gc-tick--major" x1="78.4" y1="200.0" x2="69.6" y2="200.0"/><line class="gc-tick" x1="92.8" y1="138.1" x2="89.0" y2="135.9"/><line class="gc-tick" x1="138.1" y1="92.8" x2="135.9" y2="89.0"/>
     <g class="gc-trail gc-trail--planet" data-trail="planet"><circle cx="200" cy="200" r="126" data-seg="0"/><circle cx="200" cy="200" r="126" data-seg="1"/><circle cx="200" cy="200" r="126" data-seg="2"/></g>
     <g class="gc-planet gc-planet--planet" data-planet="planet" transform="translate(200 74)">
-      <circle r="22" fill="url(#gc-halo-planet)"/>
-      <image href="assets/images/clock/planet.webp" x="-17" y="-17" width="34" height="34" preserveAspectRatio="xMidYMid meet"/>
+      <g class="gc-indicator-art--earth">
+        <circle r="22" fill="url(#gc-halo-planet)"/>
+        <image href="assets/images/clock/planet.webp" x="-17" y="-17" width="34" height="34" preserveAspectRatio="xMidYMid meet"/>
+      </g>
     </g>
   </g>
   <g class="gc-ind gc-ind--asteroid" data-ind="asteroid">
@@ -146,11 +149,13 @@
     <line class="gc-tick gc-tick--major" x1="200.0" y1="122.4" x2="200.0" y2="113.6"/><line class="gc-tick" x1="239.9" y1="130.9" x2="242.1" y2="127.1"/><line class="gc-tick" x1="269.1" y1="160.1" x2="272.9" y2="157.9"/><line class="gc-tick gc-tick--major" x1="277.6" y1="200.0" x2="286.4" y2="200.0"/><line class="gc-tick" x1="269.1" y1="239.9" x2="272.9" y2="242.1"/><line class="gc-tick" x1="239.9" y1="269.1" x2="242.1" y2="272.9"/><line class="gc-tick gc-tick--major" x1="200.0" y1="277.6" x2="200.0" y2="286.4"/><line class="gc-tick" x1="160.1" y1="269.1" x2="157.9" y2="272.9"/><line class="gc-tick" x1="130.9" y1="239.9" x2="127.1" y2="242.1"/><line class="gc-tick gc-tick--major" x1="122.4" y1="200.0" x2="113.6" y2="200.0"/><line class="gc-tick" x1="130.9" y1="160.1" x2="127.1" y2="157.9"/><line class="gc-tick" x1="160.1" y1="130.9" x2="157.9" y2="127.1"/>
     <g class="gc-trail gc-trail--asteroid" data-trail="asteroid"><circle cx="200" cy="200" r="82" data-seg="0"/><circle cx="200" cy="200" r="82" data-seg="1"/><circle cx="200" cy="200" r="82" data-seg="2"/></g>
     <g class="gc-planet gc-planet--asteroid" data-planet="asteroid" transform="translate(200 118)">
-      <circle r="13" fill="url(#gc-halo-asteroid)"/>
-      <path class="gc-body-disc" d="M-5.2 -1.2 L-3.2 -4.4 L1 -5.2 L4.4 -2.8 L5.2 1.2 L2.5 4.6 L-1.9 5 L-4.8 2.5Z" fill="url(#gc-body-asteroid)"/>
-      <g clip-path="url(#gc-asteroid-clip)">
-        <g fill="#4a443d" fill-opacity="0.55"><circle cx="-1.4" cy="-1.4" r="1.2"/><circle cx="2.1" cy="1.6" r="0.9"/><circle cx="-2.2" cy="2.4" r="0.7"/></g>
-        <g data-lit><rect x="-6" y="-6" width="12" height="12" fill="url(#gc-shade)"/></g>
+      <g class="gc-indicator-art--earth">
+        <circle r="13" fill="url(#gc-halo-asteroid)"/>
+        <path class="gc-body-disc" d="M-5.2 -1.2 L-3.2 -4.4 L1 -5.2 L4.4 -2.8 L5.2 1.2 L2.5 4.6 L-1.9 5 L-4.8 2.5Z" fill="url(#gc-body-asteroid)"/>
+        <g clip-path="url(#gc-asteroid-clip)">
+          <g fill="#4a443d" fill-opacity="0.55"><circle cx="-1.4" cy="-1.4" r="1.2"/><circle cx="2.1" cy="1.6" r="0.9"/><circle cx="-2.2" cy="2.4" r="0.7"/></g>
+          <g data-lit><rect x="-6" y="-6" width="12" height="12" fill="url(#gc-shade)"/></g>
+        </g>
       </g>
     </g>
   </g>
@@ -237,7 +242,7 @@
             <p class="visually-hidden" role="status" aria-live="polite" data-cc-live></p>
           </div>
           <figcaption class="galaxy-clock__caption">
-            <p class="galaxy-clock__fig"><strong>FIG. 01</strong><span>Dual Celestial Clock · <span data-clock-phase-name>Noon</span></span></p>
+            <p class="galaxy-clock__fig"><strong>FIG. 01</strong>Dual Celestial Clock · <span data-clock-phase-name>Noon</span></p>
             <ul class="galaxy-clock__legend" role="list">
               <li><i class="gc-key gc-key--asteroid" aria-hidden="true"></i><span>Asteroid</span><b>seconds · 60 s</b></li>
               <li><i class="gc-key gc-key--planet" aria-hidden="true"></i><span>Planet</span><b>minutes · 60 min</b></li>
@@ -269,6 +274,11 @@
 <script src="assets/js/orbital-clock.js" defer></script>
 <script src="assets/js/celestial-controls.js" defer></script>
 <script src="assets/js/starfield.js" defer></script>
+<script src="assets/js/experience-transition.js" defer></script>
+<script src="assets/js/experience.js" defer></script>
+<script src="assets/js/galaxy-return-gesture.js" defer></script>
+<script src="assets/js/pull-gesture.js" defer></script>
+<script src="assets/js/pull-to-charge.js" defer></script>
 <script src="assets/js/main.js" defer></script>
 </body>
 </html>

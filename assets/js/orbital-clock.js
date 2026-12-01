@@ -97,6 +97,7 @@
     if (!stage) return;
     root.setAttribute("data-clock-initialized", "true");
 
+    var controller = null;
     var dateEl = root.querySelector("[data-clock-date]");
     var tzEl = root.querySelector("[data-clock-timezone]");
     var statusEl = root.querySelector("[data-clock-status]");
@@ -134,7 +135,13 @@
         c.setAttribute("stroke-width", TRAIL_WIDTH[name]);
         c.setAttribute("opacity", TRAIL_OPACITY[i]);
       });
-      planets[name] = { g: g, lit: g && g.querySelector("[data-lit]"), segs: segs, clearance: clearance, lastDeg: null };
+      planets[name] = {
+        g: g,
+        lit: g && g.querySelector("[data-lit]"),
+        segs: segs,
+        clearance: clearance,
+        lastDeg: null
+      };
       inds[name] = { g: root.querySelector('[data-ind="' + name + '"]'), op: 1 };
     });
 
@@ -369,7 +376,7 @@
 
     /* ---------- hook into the phase controller ---------- */
 
-    var controller = window.CelestialPhase;
+    controller = window.CelestialPhase;
     if (controller && C) {
       controller.setPresenter({ present: present, settle: settle });
       controller.on("target", function (e) { describe(e.to); });

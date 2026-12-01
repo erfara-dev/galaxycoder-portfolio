@@ -78,6 +78,33 @@ html.theme-transition *::after {
   box-shadow: none;
 }
 
+.experience-control {
+  --btn-bg: var(--glass);
+  --btn-border: var(--border-strong);
+  gap: var(--space-2);
+}
+
+.experience-control .icon {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+}
+
+:root[data-experience="galaxy"] [data-experience-action="enter"],
+:root[data-experience="earth"] [data-experience-action="exit"] {
+  display: none;
+}
+
+.icon-btn[disabled] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.icon-btn[disabled]:hover {
+  border-color: var(--border);
+  color: var(--text);
+}
+
 .link-arrow {
   display: inline-flex;
   align-items: center;
@@ -325,6 +352,10 @@ html.theme-transition *::after {
 .menu-toggle[aria-expanded="true"] .menu-toggle__bars span:nth-child(1) { top: 5px; transform: rotate(45deg); }
 .menu-toggle[aria-expanded="true"] .menu-toggle__bars span:nth-child(2) { opacity: 0; }
 .menu-toggle[aria-expanded="true"] .menu-toggle__bars span:nth-child(3) { top: 5px; transform: rotate(-45deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .experience-control { transition: none; }
+}
 
 .mobile-menu {
   display: none;
