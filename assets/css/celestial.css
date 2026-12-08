@@ -205,7 +205,48 @@ html.phase-fade *:not(.sky, .sky *)::after {
   align-items: center;
   justify-content: center;
   gap: 0;
+  margin-top: 0;
+}
+.clock-controls-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: var(--space-2);
   margin-top: var(--space-4);
+}
+.clock-info-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 40px;
+  padding: 0 0.75rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-full);
+  background: var(--glass);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+.clock-info-button .icon {
+  width: 1rem;
+  height: 1rem;
+}
+.clock-info-button:hover {
+  color: var(--text);
+  border-color: var(--accent-text);
+  background: var(--accent-soft);
+}
+.clock-info-button:focus-visible,
+.clock-info-close:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 3px;
 }
 .cc-phase-wrap {
   display: block;
@@ -263,7 +304,10 @@ html.phase-fade *:not(.sky, .sky *)::after {
 
 @media (max-width: 420px) {
   .cc-btn { padding: 0 0.55rem; font-size: 0.625rem; }
+  .clock-controls-row { gap: 0.35rem; }
+  .clock-info-button { gap: 0.25rem; padding-inline: 0.55rem; font-size: 0.625rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .cc-phase-wrap { transition: none; transform: none; }
+  .clock-info-button { transition: none; }
 }
