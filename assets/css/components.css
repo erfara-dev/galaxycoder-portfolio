@@ -758,66 +758,124 @@ html.theme-transition *::after {
 
 .about-interest__art--music {
   background:
-    radial-gradient(circle at center, var(--accent-soft), transparent 68%),
+    radial-gradient(circle at 50% 48%, color-mix(in srgb, var(--accent-soft) 85%, transparent), transparent 72%),
     var(--surface-2);
 }
 
-.about-interest__art--music::before {
-  width: 58%;
-  aspect-ratio: 1;
-  border: 1px solid var(--border-strong);
-  border-radius: 50%;
-  box-shadow: 0 0 0 12px var(--accent-soft), 0 0 0 28px color-mix(in srgb, var(--accent-soft) 55%, transparent);
-  content: "";
-}
-
-.about-interest__art--music::after {
-  position: absolute;
-  width: 48%;
-  height: 24%;
-  background: repeating-linear-gradient(90deg, var(--accent-text) 0 3px, transparent 3px 8px);
-  clip-path: polygon(0 42%, 10% 42%, 17% 15%, 25% 80%, 33% 30%, 41% 65%, 50% 5%, 59% 90%, 68% 35%, 76% 65%, 84% 25%, 91% 55%, 100% 55%, 100% 68%, 91% 68%, 84% 43%, 76% 82%, 68% 52%, 59% 100%, 50% 30%, 41% 82%, 33% 47%, 25% 100%, 17% 35%, 10% 55%, 0 55%);
-  content: "";
+.about-interest__art--music svg {
+  width: 68px;
+  max-width: 46%;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 4px 12px color-mix(in srgb, var(--accent-text) 28%, transparent));
 }
 
 .about-interest__art--cinema {
-  background: radial-gradient(ellipse at 50% 38%, var(--violet), var(--surface-2) 72%);
+  background:
+    radial-gradient(ellipse at 50% 42%, color-mix(in srgb, var(--violet) 46%, var(--surface-2)), var(--surface-2) 76%);
 }
 
 .about-interest__art--cinema::before {
   position: absolute;
-  inset: 18% 24%;
-  border: 1px solid var(--border-strong);
+  inset: 20% 27%;
+  border: 1px solid color-mix(in srgb, var(--accent-text) 58%, var(--border-strong));
   border-radius: 50%;
+  box-shadow: 0 0 0 7px color-mix(in srgb, var(--accent-soft) 58%, transparent), inset 0 0 18px color-mix(in srgb, var(--accent-soft) 65%, transparent);
   content: "";
-  transform: rotate(-24deg);
+  transform: rotate(-22deg);
 }
 
 .about-interest__art-label {
   z-index: 1;
   font-family: var(--font-mono);
-  font-size: var(--fs-mono);
-  letter-spacing: 0.2em;
+  font-size: clamp(0.9rem, 1.8vw, 1.2rem);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--text);
+  text-shadow: 0 1px 12px var(--surface-2);
+}
+
+.about-interest__art--volleyball {
+  background:
+    radial-gradient(ellipse at 50% 50%, color-mix(in srgb, #246eb9 28%, var(--surface-2)), var(--surface-2) 76%);
 }
 
 .about-interest__art--volleyball svg {
-  width: 72px;
-  max-width: 70%;
+  width: min(100%, 132px);
+  max-height: 100%;
+  overflow: visible;
   stroke: currentColor;
-  stroke-width: 1.5;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 4px 10px color-mix(in srgb, var(--accent-text) 22%, transparent));
 }
 
 .about-interest__art--color {
-  background: color-mix(in srgb, var(--surface-2) 75%, var(--violet));
+  background:
+    radial-gradient(ellipse 42% 72% at 20% 54%, rgba(35, 122, 255, 0.3), transparent 80%),
+    radial-gradient(ellipse 42% 72% at 82% 55%, rgba(231, 39, 73, 0.28), transparent 80%),
+    radial-gradient(ellipse at 50% 50%, #18213a, #0b1021 76%);
 }
 
-.about-interest__swatch {
-  width: 4.5rem;
-  aspect-ratio: 1;
-  border: 1px solid color-mix(in srgb, #537be7 65%, white);
-  border-radius: 50%;
-  background: #537be7;
-  box-shadow: 0 0 0 10px color-mix(in srgb, #537be7 18%, transparent), 0 0 32px color-mix(in srgb, #537be7 30%, transparent);
+.about-interest__identity-art {
+  display: block;
+  width: min(100%, 180px);
+  max-height: 100%;
+}
+
+.about-interest__identity-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.about-interest__identity {
+  min-width: 0;
+  padding-left: 0.65rem;
+  border-left: 2px solid currentColor;
+}
+
+.about-interest__identity--blue { color: #438dff; }
+.about-interest__identity--red { color: #ef5268; }
+
+:root[data-experience="earth"][data-theme="light"] .about-interest__identity--blue { color: #1554a5; }
+:root[data-experience="earth"][data-theme="light"] .about-interest__identity--red { color: #b51f3b; }
+
+.about-interest__identity-color {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.about-interest__identity h4 {
+  margin-top: 0.15rem;
+  color: var(--text);
+  font-size: 0.875rem;
+  line-height: 1.25;
+}
+
+.about-interest__identity > p:last-child {
+  margin-top: 0.2rem;
+  color: var(--text-muted);
+  font-size: 0.6875rem;
+  line-height: 1.4;
+}
+
+.about-interest__spotify {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 152px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--surface-2);
 }
 
 .about-interest__body {
