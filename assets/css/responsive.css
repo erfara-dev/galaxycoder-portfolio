@@ -227,6 +227,32 @@
 
 }
 
+@media (max-width: 480px) {
+  .about-interest {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  .about-interest__art {
+    width: 100%;
+    min-height: 0;
+    height: clamp(8rem, 42vw, 10rem);
+    aspect-ratio: auto;
+  }
+
+  .about-interest__identity-grid {
+    gap: var(--space-2);
+  }
+
+  .about-interest__identity {
+    padding-left: 0.5rem;
+  }
+
+  .about-interest__identity h4 {
+    overflow-wrap: anywhere;
+  }
+}
+
 /* ---------- Very small phones (320px) ---------- */
 @media (max-width: 380px) {
   .brand__text {
